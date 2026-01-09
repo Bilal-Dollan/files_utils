@@ -1,0 +1,97 @@
+telegram_file_bot/
+├── pyproject.toml
+├── README.md
+├── .env.example
+├── .gitignore
+│
+├── app/
+│   ├── main.py                    # Composition root (startup only)
+│   ├── bootstrap.py               # Dependency wiring (DI)
+│
+│   ├── core/                      # CROSS-CUTTING CONCERNS
+│   │   ├── config.py              # Environment & settings
+│   │   ├── logging.py
+│   │   ├── security.py            # Hashing, tokens, signatures
+│   │   ├── time.py                # Clock abstraction
+│   │   └── exceptions.py
+│
+│   ├── domain/                    # PURE BUSINESS RULES
+│   │   ├── user/
+│   │   │   ├── entities.py
+│   │   │   ├── value_objects.py
+│   │   │   ├── policies.py        # Limits, permissions
+│   │   │   └── exceptions.py
+│   │   │
+│   │   ├── file_job/
+│   │   │   ├── entities.py        # Job, File, Status
+│   │   │   ├── value_objects.py   # FileSize, PageRange
+│   │   │   ├── rules.py           # Max size, max count
+│   │   │   └── exceptions.py
+│   │   │
+│   │   └── billing/
+│   │       ├── entities.py
+│   │       ├── policies.py
+│   │       └── exceptions.py
+│
+│   ├── application/               # USE CASES (ORCHESTRATION)
+│   │   ├── user/
+│   │   │   ├── commands.py
+│   │   │   ├── handlers.py
+│   │   │   └── dto.py
+│   │   │
+│   │   ├── file_job/
+│   │   │   ├── commands.py        # CreateJob, ProcessJob
+│   │   │   ├── queries.py
+│   │   │   ├── handlers.py
+│   │   │   └── dto.py
+│   │   │
+│   │   └── notification/
+│   │       ├── commands.py
+│   │       └── handlers.py
+│
+│   ├── ports/                     # INTERFACES (CONTRACTS)
+│   │   ├── repositories.py        # UserRepo, JobRepo
+│   │   ├── storage.py             # File storage
+│   │   ├── messaging.py           # Telegram / WhatsApp
+│   │   ├── payment.py             # Payment verification
+│   │   └── background.py          # Task queue
+│
+│   ├── infrastructure/            # IMPLEMENTATIONS
+│   │   ├── db/
+│   │   │   ├── models.py
+│   │   │   ├── repositories.py
+│   │   │   └── session.py
+│   │   │
+│   │   ├── storage/
+│   │   │   └── local_fs.py         # Temporary files
+│   │   │
+│   │   ├── messaging/
+│   │   │   └── telegram_bot.py
+│   │   │
+│   │   ├── payment/
+│   │   │   └── mock_gateway.py
+│   │   │
+│   │   └── background/
+│   │       └── worker.py
+│
+│   ├── adapters/                  # DELIVERY ADAPTERS
+│   │   ├── telegram/
+│   │   │   ├── handlers.py        # Message handlers
+│   │   │   ├── commands.py
+│   │   │   └── mapper.py
+│   │   │
+│   │   └── http/                  # (Optional later)
+│   │       └── api.py
+│
+│   └── tests/
+│       ├── domain/
+│       ├── application/
+│       └── adapters/
+│
+├── scripts/
+│   ├── run_bot.py
+│   └── run_worker.py
+│
+└── docker/
+    ├── Dockerfile
+    └── docker-compose.yml
