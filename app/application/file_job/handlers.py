@@ -7,8 +7,6 @@ from app.domain.file_job.rules import UsagePolicy
 
 
 class CreateFileJobHandler:
-    MAX_FILES = 10
-
     def __init__(
             self,
             job_repo: FileJobRepository,
